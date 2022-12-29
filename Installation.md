@@ -1,0 +1,56 @@
+
+# SVP Installation 
+
+In an attempt to make this easier for everyone to use, the team have created several options for installing the software: 
+* Manual 
+* Bash/batch scripts
+* Poetry
+* Docker
+
+```diff
+- Warning! The SVP's use of wxPython for the GUI has delicate dependency issues. 
+- Please only use the tested versions of Python 3.X and wxPython or you will be sorry...
+```
+
+### Manual
+
+1. Install Python 3.9.12 on your computer or python environment.
+2. Download/clone the OpenSVP code [here](https://github.com/jayatsandia/svp)
+3. Install missing packages: `pip install -r svp_requirements.txt`
+4. Get the SVP equipment drivers from [here](https://github.com/jayatsandia/svp_energy_lab)
+5. Download/clone additional working directories needed for your use case. These include scripts, tests, and suites for these applications.  
+    * [IEEE 1547.1-2020](https://github.com/jayatsandia/svp_1547.1)
+    * [UL 1741 SA](https://github.com/jayatsandia/svp_UL1741SA)
+    * [Additional SVP Tools](https://github.com/jayatsandia/svp_additional_tools)
+6. Add the SVP equipment drivers to each of the additional working directories so they can interact with equipment. 
+   * Copy the contents from `svp_energy_lab/Lib` to `<working directory>/Lib` for each of the working directories.  
+   * In some cases, there will be other files in `<working directory>/Lib`, so be careful to not remove these files. 
+7. Run the software: `python ui.py`
+
+### Bash/Batch Script
+In an attempt to automate the process in the manual steps above, you may install the SVP using the following: 
+
+1. Install Python 3.9.12
+2. Install Git
+3. Run the script: 
+    * On Windows machines, start PowerShell as an Administrator: 
+        ```
+        PS > git clone https://github.com/jayatsandia/svp.git
+        PS > cd .\svp\
+        PS > .\svp_install.ps1
+        ```
+    NOTE: Many Windows machines will not permit `.ps1` scripts from running, so you may be better off starting a MINGW64 shell (that comes with git) and following the steps for Unix, below. 
+    * On Unix machines:
+        ```
+        $ git clone https://github.com/jayatsandia/svp.git
+        $ cd svp/
+        $ sudo ./install_svp.sh
+        ```
+
+### Poetry
+[Poetry](https://python-poetry.org/) is a Python dependency management tool.
+
+1. Install poetry: `pip install poetry`
+
+### Docker
+
