@@ -9,9 +9,13 @@ The software was originally developed under a Cooperative Research and Developme
 
 ### Use Cases
 The SVP has been used to: 
-* Evaluate/refine DER certification test protocols defined in IEEE 1547.1-2020<sup>[2](#1547)</sup>, Underwriters Laboratories 1741 Supplement A<sup>[3](#1741SA)</sup>, and a test protocol for IEC TR 61850-90-7<sup>[4](#61850)</sup>
+* Evaluate/refine DER certification test protocols defined in 
+    * IEEE 1547.1-2020<sup>[2](#1547)</sup>
+    * Underwriters Laboratories 1741 Supplement A<sup>[3](#1741SA)</sup>
+    * A test protocol for IEC TR 61850-90-7<sup>[4](#61850)</sup>
 * Perform DER interoperability experiments<sup>[5](#IOP)</sup>
-* Conduct converter reliability experiments<sup>[6](#Reliability)</sup>
+* Conduct converter component reliability experiments<sup>[6](#Reliability)</sup>
+* As a DERMS for voltage regulation experiments<sup>[7](#ESC)</sup> and DERMS for cybersecurity simulation environments<sup>[8](#cyber)</sup>
 
 ### Installation
 
@@ -34,3 +38,7 @@ To do
 <a name="IOP"><sup>5</sup></a>J. Johnson, B. Fox, K. Kaur and J. Anandan, "[Evaluation of Interoperable Distributed Energy Resources to IEEE 1547.1 Using SunSpec Modbus, IEEE 1815, and IEEE 2030.5](https://ieeexplore.ieee.org/document/9570300)," in IEEE Access, vol. 9, pp. 142129-142146, 2021.
 
 <a name="Reliability"><sup>6</sup></a>J. Flicker, J. Johnson, P. Hacke, and R. Thiagarajan, “[Automating Component-Level Stress Measurements for Inverter Reliability Estimation](http://dx.doi.org/10.3390/en15134828),” Energies, vol. 15, no. 13, p. 4828, Jul. 2022.
+
+<a name="ESC"><sup>7</sup></a>J. Johnson et al., "[Distribution Voltage Regulation Using Extremum Seeking Control With Power Hardware-in-the-Loop](https://ieeexplore.ieee.org/abstract/document/8478426)," in IEEE Journal of Photovoltaics, vol. 8, no. 6, pp. 1824-1832, Nov. 2018.
+
+<a name="cyber"><sup>8</sup></a>J. Johnson, I. Onunkwo, P. Cordeiro, B.J. Wright, N. Jacobs and C. Lai, "[Assessing DER network cybersecurity defences in a power-communication co-simulation environment](https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-cps.2019.0084)," IET Cyber-Physical Systems: Theory & Applications, 5, pp. 274-282, 2020.
