@@ -73,5 +73,14 @@ In an attempt to automate the process in the manual steps above, you may install
    * Copy the contents from `svp_energy_lab/Lib` to `<working directory>/Lib` for each of the working directories.  
    * In some cases, there will be other files in `<working directory>/Lib`, so be careful to not remove these files. 
 
-### Docker
+### Docker (not currently working)
+
+There's currently an issue with using the python docker images to build a working version of wxPython.  If someone would like to find another docker image that doesn't have this issue, that would be great. 
+
+```
+git clone https://github.com/jayatsandia/svp.git
+cd svp
+sudo docker build -t svp .
+```
+
 
