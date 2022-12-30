@@ -7,15 +7,19 @@ In an attempt to make this easier for everyone to use, the team have created sev
 * Poetry
 * Docker
 
+### Python dependency issue
+
 ```diff
 - Warning! The SVP's use of wxPython for the GUI has delicate dependency issues. 
 - Please only use the tested versions of Python 3.8.0 through 3.9.14 or you will be sorry...
 - Windows Python installers are at https://www.python.org/downloads/windows/.
 ```
 
+It is recommended that you use Python 3.9.12 or 3.9.14 to run the SVP. 
+
 ### Manual
 
-1. Install Python 3.9.12 on your computer or python environment.
+1. Install Python 3.9.X on your computer.
 2. Download/clone the OpenSVP code [here](https://github.com/jayatsandia/svp)
 3. Install missing packages: `pip install -r svp_requirements.txt`
 4. Get the SVP equipment drivers from [here](https://github.com/jayatsandia/svp_energy_lab)
@@ -60,6 +64,14 @@ In an attempt to automate the process in the manual steps above, you may install
     poetry install
     poetry run python ui.py
     ```
+5. Get the SVP equipment drivers from [here](https://github.com/jayatsandia/svp_energy_lab)
+6. Download/clone additional working directories needed for your use case. These include scripts, tests, and suites for these applications.  
+    * [IEEE 1547.1-2020](https://github.com/jayatsandia/svp_1547.1)
+    * [UL 1741 SA](https://github.com/jayatsandia/svp_UL1741SA)
+    * [Additional SVP Tools](https://github.com/jayatsandia/svp_additional_tools)
+7. Add the SVP equipment drivers to each of the additional working directories so they can interact with equipment. 
+   * Copy the contents from `svp_energy_lab/Lib` to `<working directory>/Lib` for each of the working directories.  
+   * In some cases, there will be other files in `<working directory>/Lib`, so be careful to not remove these files. 
 
 ### Docker
 
