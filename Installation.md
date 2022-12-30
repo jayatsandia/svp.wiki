@@ -48,9 +48,17 @@ In an attempt to automate the process in the manual steps above, you may install
         ```
 
 ### Poetry
-[Poetry](https://python-poetry.org/) is a Python dependency management tool.
+[Poetry](https://python-poetry.org/) is a Python dependency management tool.  It will create an local python environment with all the dependencies in order to run the code without affecting other local python applications. 
 
-1. Install poetry: `pip install poetry`
+1. Install Python 3.8.0-3.9.12. 
+2. Install poetry: `pip install poetry`
+3. Clone the repo: `git clone https://github.com/jayatsandia/svp.git`
+4. Install dependencies and run: 
+    ```
+    cd svp
+    poetry install
+    poetry run python ui.py
+    ```
 
 ### Docker
 
