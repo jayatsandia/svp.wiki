@@ -19,7 +19,7 @@ The SVP has been used to:
 
 ### Installation
 
-Take a look at the options in the [installation section](/Installation). 
+Take a look at the options in the [[installation section|Installation]]. 
 
 ### Development
 
