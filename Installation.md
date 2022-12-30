@@ -9,7 +9,8 @@ In an attempt to make this easier for everyone to use, the team have created sev
 
 ```diff
 - Warning! The SVP's use of wxPython for the GUI has delicate dependency issues. 
-- Please only use the tested versions of Python 3.X and wxPython or you will be sorry...
+- Please only use the tested versions of Python 3.8.0 through 3.9.14 or you will be sorry...
+- Windows Python installers are at https://www.python.org/downloads/windows/.
 ```
 
 ### Manual
