@@ -6,4 +6,4 @@
 	* [[Writing Scripts|Scripts]]
 	* [[Writing Abstraction Layers|Abstractions]]
 	* [[Writing Drivers|Drivers]]
-* [[Supported Equipment]|Equipment]
+* [[Supported Equipment|Equipment]]
