@@ -1,10 +1,10 @@
 
-# Concept
+## Concept
 Scripts are the python code that drive the temporal logic for the experiments. They are a set of the high-level step-by-step instructions that call on test script (ts) object, abstraction layers, and other functions to execute the experiment. 
 
 ## Architecture
 Scripts have several critical structural components that can largely be duplicated from examples in the [SVP Energy Lab Scripts](https://github.com/jayatsandia/svp_energy_lab/tree/master/Scripts).  The primary SVP python package used in the SVP to assit with the execution logic, results manuscript generation, and GUI interaction is [script.py](https://github.com/jayatsandia/svp/blob/master/script.py).  It is instantiated in using:
-```
+```python
 test_script = script.Script(info=script_info(), config_file=config_file, params=params)
 ```
 
@@ -14,7 +14,7 @@ For 95% of cases, copying another script and modifying the parameters and `test_
 
 ### Importing Abstraction Layers
 Depending on the needs of the script, different elements may be incorporated through the abstraction layers.  Import the components that are need like this: 
-```
+```python
 from svpelab import das     # Data acquisition system 
 from svpelab import der     # DER communication modules
 from svpelab import hil     # Hardware-in-the-loop tools
@@ -36,20 +36,20 @@ Some basic functionality includes:
 #### Device instantiation
 Once the abstraction has been imported and GUI parameters set (see below), a device driver will be selected for the object being instantiated.  This is done via the `<abstraction>_init()` method, such as the following: 
 
-```
+```python
 chil = hil.hil_init(ts)
 grid = gridsim.gridsim_init(ts)
 daq = das.das_init(ts)
 ```
 
 It was found in several experiments--especially HIL testing--that a link to the HIL, PVSim, and GridSim objects were sometimes necessary for the other abstraction layers.  These are passed as a dict in the support_interfaces parameter: 
-```
+```python
 grid = gridsim.gridsim_init(ts, support_interfaces={'hil': chil})
 pv = pvsim.pvsim_init(ts, support_interfaces={'hil': chil})
 ```
 
 The data acquisition abstraction layer includes a "soft channel" feature that's also used commonly.  Please see [DAS Abstraction]() for more details on using that feature. 
-```
+```python
 daq = das.das_init(ts, sc_points=das_points['sc'], support_interfaces={'hil': chil}) 
 ```
 
@@ -57,7 +57,7 @@ After this point, you can start interacting with the device methods.  For exampl
 
 #### Logging 
 The GUI (technically `script.py`) generates different GUI logs at the "Info (I)", "Error (E)", "Debug (D)", and "Warning (W)" levels.  Messages can be displayed to the SVP operator with the following: 
-```
+```python
 ts.log('This is an Information Message')      # This is Black
 ts.log_warning('This is a Warning Message')   # This is Yellow
 ts.log_debug('This is a Debug Message')       # This is Purple
@@ -82,7 +82,7 @@ The SVP includes the capability to add different data to the results manifest as
 ```
 
 The `.rlt` file is an XML encoded document with all the manifest metadata:
-```
+```xml
 <result name="2022-12-30_18-47-44-598__FW__FW_1_BELOW" type="result">
   <params />
   <results>
@@ -120,14 +120,14 @@ The `.log` file is a text file with the GUI output from the test.
 ```
 
 CSV files can be created using the data aquisition system datasets like this: 
-```
+```python
 ds = daq.data_capture_dataset()
 ts.log('Saving file: %s' % dataset_filename)
 ds.to_csv(ts.result_file_path(dataset_filename))
 ```
 
 or more manually with test data like this: 
-```
+```python
 result_summary = open(ts.result_file_path(result_summary_filename), 'a+')
 ts.result_file(result_summary_filename)
 result_summary.write('Some, Data, Goes, Here\n')
@@ -135,7 +135,7 @@ result_summary.close()
 ```
 
 Lastly, Excel sheets can be created using [result.py](https://github.com/jayatsandia/svp_energy_lab/blob/master/Lib/svpelab/result.py).  Here's an example of populating a summary Excel file based on all the `.csv` files in `ts.results_dir()`: 
-```
+```python
 from svpelab import result as rslt
 excelfile = ts.config_name() + '.xlsx'
 rslt.result_workbook(excelfile, ts.results_dir(), ts.result_dir())
@@ -143,7 +143,7 @@ ts.result_file(excelfile)
 ```	
 
 These excel sheets can also have figures generated.  See `ResultWorkbook()` in `result.py`: 
-```
+```python
 ds = daq.data_capture_dataset()
 ts.log('Saving file: %s' % rms_dataset_filename)
 ds.to_csv(ts.result_file_path(rms_dataset_filename))
@@ -167,7 +167,7 @@ ts.result_file(excelfile)
 Parameters are fields presented to the user in the GUI.  They include a name, description, default value, and either a text field or drop-down menu.  There are parameters associated with the script and each abstraction layer/device driver.  Please see the [IEEE 1547.1 Frequency-Watt code](https://github.com/jayatsandia/svp_1547.1/blob/master/1547.1/Scripts/FW.py) for a good example of how this is done.  
 
 Adding the parameters for the abstraction layers is done with:
-```
+```python
 der.params(info)
 gridsim.params(info)
 pvsim.params(info)
@@ -176,7 +176,7 @@ hil.params(info)
 ```
 
 The additional script parameters are added in the following way: 
-```
+```python
 info = script.ScriptInfo(name=os.path.basename(__file__), run=run, version='1.4.3')
 
 # FW test parameters
@@ -201,7 +201,7 @@ Taking this example, let's see how the GUI represents it:
 
 To get the parameter into the test use `value = ts.param_value('<group>.<name>')`, like: 
 
-```
+```python
 test_1_tr = ts.param_value('fw.test_1_tr')
 ```
 
@@ -210,12 +210,12 @@ For more details on parameters, please refer to the source code in `script.Scrip
 #### Multiple objects with the same abstraction
 
 You can create multiple instances of the objects using the format:
-```
+```python
 gridsim.params(info, '1', 'Grid Simulation 1')
 gridsim.params(info, '2', 'Grid Simulation 2')
 ```
 and then initialize them with: 
-```
+```python
 # initialize grid simulation
 gsim_1 = gridsim.gridsim_init(ts, '1')
 ts.log('Grid Simulation 1: %s' % gsim_1.info())
