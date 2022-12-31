@@ -29,6 +29,10 @@ Note: if you find you are getting errors, it's possible that the default value f
 
 Right click on the test/suite (or in the right pane with it displayed) and `run`. 
 
+### Results
+
+Drill through the results in the left.  You can open `.txt`, `.csv`, and `.xlsx` files by double clicking on them. 
+
 ### Live Code Changes
 
 It's common to change driver and script code with the SVP open.  In cases where the drivers, abstraction layers, or links to these are changed in the script, you will either have to restart the program or right click -> `rescan` the high level directory.  Modifying the underlaying  `.tst` test or `.ste` suite files will require a `rescan`. 
