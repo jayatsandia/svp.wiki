@@ -7,6 +7,8 @@ The software platform includes the ability to script actions for multiple hardwa
 ### Background 
 The software was originally developed under a Cooperative Research and Development Agreement (CRADA) between Sandia National Laboratories and SunSpec Alliance<sup>[1](#PVSC_automation)</sup>. This platform has since been expanded by the [ISGAN](https://www.iea-isgan.org/) [Smart Grid International Research Facility Network (SIRFN)](https://www.iea-isgan.org/our-work3/wg_5/) to include a range of equipment drivers and test scripts for conducting DER interoperability and electrical characterization experiments. 
 
+Take a look at this [summary poster](https://www.researchgate.net/publication/365186787_International_Development_of_Evaluation_Platforms_for_Electrical_and_Interoperability_DER_Certifications) for more information. 
+
 ### Use Cases
 The SVP has been used to: 
 * Evaluate/refine DER certification test protocols defined in 
@@ -16,6 +18,8 @@ The SVP has been used to:
 * Perform DER interoperability experiments<sup>[5](#IOP)</sup>
 * Conduct converter component reliability experiments<sup>[6](#Reliability)</sup>
 * As a DERMS for voltage regulation experiments<sup>[7](#ESC)</sup> and DERMS for cybersecurity simulation environments<sup>[8](#cyber)</sup>
+
+Want to know if your lab hardware has support in the SVP?  Check the [[Equipment]] or look through the code in the [SVP Energy Lab](https://github.com/jayatsandia/svp_energy_lab/tree/master/Lib/svpelab).
 
 ### Installation
 
