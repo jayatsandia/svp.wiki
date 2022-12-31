@@ -4,9 +4,9 @@ Scripts are the python code that drive the temporal logic for the experiments. T
 
 ## Architecture
 Scripts have several critical structural components that can largely be duplicated from examples in the [SVP Energy Lab Scripts](https://github.com/jayatsandia/svp_energy_lab/tree/master/Scripts).  The primary SVP python package used in the SVP to assit with the execution logic, results manuscript generation, and GUI interaction is [script.py](https://github.com/jayatsandia/svp/blob/master/script.py).  It is instantiated in using:
-	```
-	test_script = script.Script(info=script_info(), config_file=config_file, params=params)
-	```
+```
+test_script = script.Script(info=script_info(), config_file=config_file, params=params)
+```
 
 Test script is then passed to `run(test_script)` which logs the **parameters** for the test, runs the test `result = test_run()`, and generates the results. 
 
@@ -14,14 +14,14 @@ For 95% of cases, copying another script and modifying the parameters and `test_
 
 ### Importing Abstraction Layers
 Depending on the needs of the script, different elements may be incorporated through the abstraction layers.  Import the components that are need like this: 
-    ```
-	from svpelab import das     # Data acquisition system 
-	from svpelab import der     # DER communication modules
-	from svpelab import hil     # Hardware-in-the-loop tools
-	from svpelab import pvsim   # PV simulator 
-	from svpelab import gridsim # Grid (AC) simulator
-	from svpelab import loadsim # Loadbanks or simulators
-    ```
+```
+from svpelab import das     # Data acquisition system 
+from svpelab import der     # DER communication modules
+from svpelab import hil     # Hardware-in-the-loop tools
+from svpelab import pvsim   # PV simulator 
+from svpelab import gridsim # Grid (AC) simulator
+from svpelab import loadsim # Loadbanks or simulators
+```
 
 ### Creating test_run() Logic
 
@@ -57,12 +57,12 @@ After this point, you can start interacting with the device methods.  For exampl
 
 #### Logging 
 The GUI (technically `script.py`) generates different GUI logs at the "Info (I)", "Error (E)", "Debug (D)", and "Warning (W)" levels.  Messages can be displayed to the SVP operator with the following: 
-	```
-	ts.log('This is an Information Message')      # This is Black
-	ts.log_warning('This is a Warning Message')   # This is Yellow
-	ts.log_debug('This is a Debug Message')       # This is Purple
-	ts.log_error('This is an Error Message')      # This is Red
-	```
+```
+ts.log('This is an Information Message')      # This is Black
+ts.log_warning('This is a Warning Message')   # This is Yellow
+ts.log_debug('This is a Debug Message')       # This is Purple
+ts.log_error('This is an Error Message')      # This is Red
+```
 
 #### Setting the result
 
@@ -135,7 +135,6 @@ result_summary.close()
 ```
 
 Lastly, Excel sheets can be created using [result.py](https://github.com/jayatsandia/svp_energy_lab/blob/master/Lib/svpelab/result.py).  Here's an example of populating a summary Excel file based on all the `.csv` files in `ts.results_dir()`: 
-
 ```
 from svpelab import result as rslt
 excelfile = ts.config_name() + '.xlsx'
@@ -168,32 +167,31 @@ ts.result_file(excelfile)
 Parameters are fields presented to the user in the GUI.  They include a name, description, default value, and either a text field or drop-down menu.  There are parameters associated with the script and each abstraction layer/device driver.  Please see the [IEEE 1547.1 Frequency-Watt code](https://github.com/jayatsandia/svp_1547.1/blob/master/1547.1/Scripts/FW.py) for a good example of how this is done.  
 
 Adding the parameters for the abstraction layers is done with:
-	```
-	der.params(info)
-	gridsim.params(info)
-	pvsim.params(info)
-	das.params(info)
-	hil.params(info)
-	```
+```
+der.params(info)
+gridsim.params(info)
+pvsim.params(info)
+das.params(info)
+hil.params(info)
+```
 
 The additional script parameters are added in the following way: 
-	```
+```
+info = script.ScriptInfo(name=os.path.basename(__file__), run=run, version='1.4.3')
 
-	info = script.ScriptInfo(name=os.path.basename(__file__), run=run, version='1.4.3')
-
-	# FW test parameters
-	info.param_group('fw', label='Test Parameters')
-	info.param('fw.mode', label='Frequency Watt mode (Above or Below nominal frequency)', default='Both',\
-			   values=['Above', 'Below'])
-	info.param('fw.test_1', label='Characteristic 1 curve', default='Enabled', values=['Disabled', 'Enabled'])
-	info.param('fw.test_1_tr', label='Response time (s) for curve 1', default=10.0,active='fw.test_1',\
-			   active_value=['Enabled'])
-	info.param('fw.test_2', label='Characteristic 2 curve', default='Enabled', values=['Disabled', 'Enabled'])
-	info.param('fw.test_2_tr', label='Response time (s) for curve 2', default=10.0, active='fw.test_2',\
-			   active_value=['Enabled'])
-	info.param('fw.power_lvl', label='Power Levels', default='All', values=['100%', '66%', '20%', 'All'],\
-			   active='fw.mode', active_value=['Above'])
-	```
+# FW test parameters
+info.param_group('fw', label='Test Parameters')
+info.param('fw.mode', label='Frequency Watt mode (Above or Below nominal frequency)', default='Both',\
+		   values=['Above', 'Below'])
+info.param('fw.test_1', label='Characteristic 1 curve', default='Enabled', values=['Disabled', 'Enabled'])
+info.param('fw.test_1_tr', label='Response time (s) for curve 1', default=10.0,active='fw.test_1',\
+		   active_value=['Enabled'])
+info.param('fw.test_2', label='Characteristic 2 curve', default='Enabled', values=['Disabled', 'Enabled'])
+info.param('fw.test_2_tr', label='Response time (s) for curve 2', default=10.0, active='fw.test_2',\
+		   active_value=['Enabled'])
+info.param('fw.power_lvl', label='Power Levels', default='All', values=['100%', '66%', '20%', 'All'],\
+		   active='fw.mode', active_value=['Above'])
+```
 
 Here we can see several new parameters that include a `name`, `label`, and `default` value.  The `name` is what is used to get the parameter value in the `test_run()` function.  The `label` is displayed to the user.  The `default` field is what is initially populated and it defines the type of value (str, float, int) so be careful with this selection.  Additionally, some of the parameters include a list of values, e.g., `values=['Disabled', 'Enabled']`.  These will be a drop-down menu for the user. Lastly, the `active` and `active_value` parameters define if the parameter is presented to the user.  For example, the `fw.test_2_tr` parameter will only appear in the GUI if `fw.test_2` is set to `Enabled`. 
 
