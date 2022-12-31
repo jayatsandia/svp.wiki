@@ -19,11 +19,19 @@ The SVP has been used to:
 
 ### Installation
 
-Take a look at the options in the [[installation section|Installation]]. 
+Look at the options in the [[installation section|Installation]]. 
 
-### Development
+### Running
 
-To do 
+Look at the [[GUI]] instructions. 
+
+### Writing Scripts/Drivers
+
+See the descriptions of each in the side panel. 
+
+### GUI Screenshot
+
+![](img/script_parameters.PNG)
 
 **Footnotes**:
 

@@ -23,7 +23,7 @@ Right click -> `edit` -> modify the parameters.
 
 Note: if you find you are getting errors, it's possible that the default value for this parameter is setting the field to a int, float, str, or some other value that you're not using. 
 
-![](ing/edit_parameters.PNG)
+![](img/edit_parameters.PNG)
 
 ### Run Tests/Suites
 
