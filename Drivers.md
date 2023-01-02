@@ -83,9 +83,11 @@ the Apache 2.0 license.
 
 	```python
 	class GridSim(gridsim.GridSim):` 
-		def __init__(self, ts, group_name):
-			gridsim.GridSim.__init__(self, ts, group_name)
+		def __init__(self, ts, group_name, support_interfaces=None):
+			gridsim.GridSim.__init__(self, ts, group_name, support_interfaces=support_interfaces)
 	```
+
+	Note: `support_interfaces` are a technique to share hil, pvsim, gridsim, DAS, and other driver objects.  In some cases this is necessary because, for example, the DAS may be collecting DC power data from the pvsim. 
 
 6. Fill in the methods for the driver. 
 
@@ -111,6 +113,8 @@ the Apache 2.0 license.
 	![](img/test_w_foo.PNG)
 	
 8. Run the test and verify things look good.  Then systematically test each of the methods to verify they are working correctly. 
+
+	![](img/gridsim_foo_result.PNG)
 
 9. Congrats, you've just created a new SVP equipment driver!  Please commit it to the repository and issue a pull request!
 
