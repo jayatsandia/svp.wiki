@@ -108,7 +108,7 @@ the Apache 2.0 license.
 	![](img/script_w_foo.PNG)
 	
 	Test with new Driver: 
-	![](img/script_w_foo.PNG)
+	![](img/test_w_foo.PNG)
 	
 8. Run the test and verify things look good.  Then systematically test each of the methods to verify they are working correctly. 
 
