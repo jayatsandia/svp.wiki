@@ -15,25 +15,25 @@ Data records read directly can be returned as a list of data point values or in 
 the keys are the data point names and values are the data point values.
 
 > das_init() - Create das instance.
-
+>
 > data_capture() - Enable/disable RMS data capture
-
+>
 > data_capture_read() - Return the last data sample from the data capture in expanded format.
-
+>
 > data_capture_dataset() - Return dataset (Dataset) created from last data capture.
-
+>
 > device_data_read() - Read the current data values directly from the DAS. It does not create a new data sample in the data capture, if active.
-
+>
 > data_read() - Read the current data values directly from the DAS and return as expanded data record. It does not create a new data sample in the data capture, if active.
-
+>
 > data_sample() - Read the current data values directly from the DAS and place in the current dataset.
-
+>
 > waveform_capture() - Enable/disable waveform capture.
-
+>
 > waveform_status() - Get waveform capture status.
-
+>
 > waveform_force_trigger() - Create trigger event
-
+>
 > waveform_capture_dataset() - Return dataset (Dataset) created from last waveform capture.
 
 The DAS module supports adding additional data points to those provided by the data acquisition device. The additional
