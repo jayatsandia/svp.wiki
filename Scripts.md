@@ -62,6 +62,7 @@ ts.log('This is an Information Message')      # This is Black
 ts.log_warning('This is a Warning Message')   # This is Yellow
 ts.log_debug('This is a Debug Message')       # This is Purple
 ts.log_error('This is an Error Message')      # This is Red
+ts.confirm('Display a popup prompt')          # This is a confirmation prompt
 ```
 
 #### Setting the result

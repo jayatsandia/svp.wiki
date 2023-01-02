@@ -95,7 +95,7 @@ data_points = [  # 3 phase
             ]
 ```
 
-Generally, it's the job of the DAS drivers to populate a list of these values when `data_read()` is called. 
+Generally, it's the job of the DAS drivers to populate a list of these values when `data_read()` is called. When working with single and split-phase equipment, only a subset of the above list values will be used -- but the names will remain. 
 
 ### Methods
 
