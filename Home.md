@@ -1,3 +1,5 @@
+![](https://github.com/jayatsandia/svp/blob/master/images/OpenSVP.png)
+
 # System Validation Platform
 
 The System Validation Platform (SVP) is a open-source Python tool used to automate laboratory experiments with multiple, interoperable devices.  

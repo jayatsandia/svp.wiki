@@ -163,6 +163,8 @@ rslt.result_workbook(excelfile, ts.results_dir(), ts.result_dir())
 ts.result_file(excelfile)
 ```
 
+Note the use of `dataset` object, defined in [dataset.py](https://github.com/jayatsandia/svp_energy_lab/blob/master/Lib/svpelab/dataset.py). 
+
 ### Parameters
 Parameters are fields presented to the user in the GUI.  They include a name, description, default value, and either a text field or drop-down menu.  There are parameters associated with the script and each abstraction layer/device driver.  Please see the [IEEE 1547.1 Frequency-Watt code](https://github.com/jayatsandia/svp_1547.1/blob/master/1547.1/Scripts/FW.py) for a good example of how this is done.  
 

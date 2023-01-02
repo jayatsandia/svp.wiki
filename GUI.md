@@ -1,7 +1,9 @@
 
-# GUI
+# Graphical User Interface (GUI)
 
-The Graphical User Interface can be launched with `python ui.py`, or, if using Poetry, `poetry run python ui.py`. 
+The Graphical User Interface can be launched with `python ui.py`, or, if using Poetry, `poetry run python ui.py`. This software will read the directory structure of all the imported working directories to populate the left pane of the GUI environment. Manipulating the tests/suites in the GUI will all be reflected in the subdirectories of the associated working directory. 
+
+![](img/svp_screenshot.PNG)
 
 ### Working Directories 
 
