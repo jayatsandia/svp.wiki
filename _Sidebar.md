@@ -2,6 +2,7 @@
 * [[Installation]]
 * [[Using the GUI|GUI]]
 * [[Code Structure|Architecture]]
+	* [[Currently Supported Equipment|Equipment]]
 * Development
 	* [[Writing Scripts|Scripts]]
 	* [[Writing Abstraction Layers|Abstractions]]
@@ -19,4 +20,3 @@
 		* [[Switch|Abstract_Switch]]
 		* [[Waveform generator|Abstract_Wave]]
 	* [[Writing Drivers|Drivers]]
-* [[Supported Equipment|Equipment]]
