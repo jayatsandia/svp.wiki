@@ -12,11 +12,10 @@ In an attempt to make this easier for everyone to use, the team have created sev
 ```diff
 - Warning! The SVP's use of wxPython for the GUI has delicate dependency issues. 
 - Please only use the tested versions of Python 3.8.0 through 3.9.14 or you will be sorry...
-- Windows Python installers are at https://www.python.org/downloads/windows/.
-- Here's a [64-bit Python 3.9.13 Installer](https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe). 
+- Windows Python installers are at https://www.python.org/downloads/windows/. 
 ```
 
-It is recommended that you use Python 3.9.12 or 3.9.14 to run the SVP. 
+It is recommended that you use Python 3.9.12 or 3.9.14 to run the SVP. For convenience, here's a [64-bit Python 3.9.13 Windows Installer](https://www.python.org/ftp/python/3.9.13/python-3.9.13-amd64.exe).
 
 ### Manual
 
