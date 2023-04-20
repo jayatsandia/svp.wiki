@@ -83,4 +83,5 @@ cd svp
 sudo docker build -t svp .
 ```
 
-
+## Troubleshooting
+* When running tests/suites from the IEEE 1547 working directory, if `p1547` fails to import correctly from `svpelab`, verify the operating system language is set to English.  There have been problems when the OS is set to Spanish or French. 
